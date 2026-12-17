@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #090e16;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+nav {
+    padding: 22px 8%;
+    background: #101722;
+    border-bottom: 1px solid #263343;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+nav span {
+    color: #38bdf8;
+}
+
+nav p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.hero {
+    margin-bottom: 35px;
+}
+
+.hero .tag {
+    color: #38bdf8;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #94a3b8;
+}
+
+.diagnostic-card {
+    background: #121b28;
+    border: 1px solid #293749;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.diagnostic-card > p {
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+.symptoms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.symptoms label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: #0d1520;
+    border: 1px solid #293749;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.symptoms label:hover {
+    border-color: #38bdf8;
+    background: #142c40;
+}
+
+.symptoms label:has(input:checked) {
+    border-color: #38bdf8;
+    background: #142c40;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 25px;
+    padding: 25px;
+    background: #0d1520;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+}
+
+.result h2 {
+    margin: 12px 0;
+    color: #38bdf8;
+    font-size: 28px;
+}
+
+.result p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.disclaimer {
+    color: #94a3b8;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    border-top: 1px solid #263343;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .symptoms {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    nav p {
+        display: none;
+    }
+
+    .diagnostic-card {
+        padding: 20px;
+    }
+}

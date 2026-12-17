@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoIntel | Vehicle Diagnostics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h1>Auto<span>Intel</span></h1>
+        <p>Intelligent Vehicle Diagnostics</p>
+    </nav>
+
+    <main>
+
+        <div class="hero">
+            <p class="tag">AI-POWERED DIAGNOSTICS</p>
+            <h2>Understand your vehicle.</h2>
+            <p>Select the symptoms your vehicle is experiencing.</p>
+        </div>
+
+        <div class="diagnostic-card">
+
+            <h2>Vehicle Symptoms</h2>
+            <p>Select all applicable symptoms.</p>
+
+            <form action="/predict" method="POST">
+
+                <div class="symptoms">
+
+                    <label>
+                        <input type="checkbox" name="hard_start">
+                        Difficulty Starting
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="rough_idle">
+                        Rough Idling
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="poor_acceleration">
+                        Poor Acceleration
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="high_fuel_consumption">
+                        High Fuel Consumption
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="overheating">
+                        Engine Overheating
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="engine_noise">
+                        Unusual Engine Noise
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="battery_warning">
+                        Battery Warning Light
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="black_smoke">
+                        Black Exhaust Smoke
+                    </label>
+
+                </div>
+
+                <button type="submit">
+                    Run AI Diagnostics
+                </button>
+
+            </form>
+
+            {% if prediction %}
+            <div class="result">
+                <p>DIAGNOSTIC RESULT</p>
+                <h2>{{ prediction }}</h2>
+                <p>This is a possible fault, not a confirmed diagnosis.</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <p class="disclaimer">
+            Experimental AI prototype. Consult a qualified mechanic
+            for accurate diagnosis. If the engine overheats, stop
+            safely and switch it off.
+        </p>
+
+    </main>
+
+    <footer>
+        AutoIntel | Machine Learning Based Vehicle Diagnostics
+    </footer>
+
+</body>
+</html>
